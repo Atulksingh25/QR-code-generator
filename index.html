@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>QR Code Generator</title>
+  <style>
+    body { text-align: center; font-family: Arial; margin-top: 100px; }
+    input { padding: 10px; width: 250px; }
+  </style>
+</head>
+<body>
+  <h1>QR Code Generator</h1>
+  <input type="text" id="text" placeholder="Enter text or URL">
+  <button onclick="generateQR()">Generate</button>
+  <br><br>
+  <img id="qrImage" src="" alt="QR Code" />
+
+  <script>
+    function generateQR() {
+      const text = document.getElementById('text').value;
+      const qrImage = document.getElementById('qrImage');
+      // Free QR API (no key required)
+      qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${text}`;
+    }
+  </script>
+</body>
+</html>
